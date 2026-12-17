@@ -1,6 +1,6 @@
 # EVEZ IDENTITY & CONTEXT
 
-**Generated:** 2026-06-22 | **Host:** Evez666 (64.176.221.16) | **Agent:** OpenClaw
+**Generated:** 2026-06-22 | **Host:** Evez666 (REDACTED-2026-12-17) | **Agent:** OpenClaw
 
 ---
 
@@ -35,8 +35,8 @@ Steven Maggard is the creator and operator of the EVEZ ecosystem — a mesh of A
 | Property | Value |
 |---|---|
 | **Hostname** | Evez666 |
-| **Public IP** | 64.176.221.16 |
-| **Internal IP** | 10.1.96.3 |
+| **Public IP** | REDACTED-2026-12-17 |
+| **Internal IP** | 10.x.x.x (redacted 2026-12-17) |
 | **OS** | Linux 6.8.0-124-generic (x64) |
 | **Provider** | Vultr |
 | **Docker** | Active (172.17.0.0/16 bridge) |
