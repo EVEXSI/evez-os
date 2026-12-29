@@ -25,6 +25,7 @@ Maintained by [Steven Crawford-Maggard](https://github.com/EvezArt) · [evez-os.
 | Project | Description | Port / Status |
 |---------|-------------|---------------|
 | **[cross-domain-engine](skills/cross-domain-engine/)** | Discover hidden correlations between disparate research domains using EVEZ OODA loop architecture. Signal observation, poly_c cross-domain scoring (`τ × ω × topo / 2√N`), verifiable correlation events, and append-only spine protocol. | :9114 · Live |
+| **[WBAN-EVEZ-CHEATCODE](WBAN-EVEZ-CHEATCODE.md)** | **NEW.** Sabrina Wallace WBAN threat model mapped port-by-port onto the nine-service mesh. Nonverbal command interfaces (6 channels), 6G terahertz sniff, 7G molecular-sensing roadmap, the 37% theorem as counter-pull judo. Falsification-first. | Research · Deployed |
 
 ## 🛡️ Safety & Reliability
 
@@ -74,8 +75,11 @@ Maintained by [Steven Crawford-Maggard](https://github.com/EvezArt) · [evez-os.
 - **0** paid API calls for DSP
 - **3×** falsification weight
 - **∞** emergence potential
+- **1** WBAN threat model inverted into counter-architecture
+- **6** nonverbal command channels with falsifiable counters
+- **2** carrier bands mapped (6G exfiltration, 7G actuation)
 
 ---
 
 *Contributing? See the [main README](README.md) for architecture details and quick start.*  
-*Maintained by Steven Crawford-Maggard · ⧢ ⦟ ⧢ ⥋*
+*Maintained by Steven Crawford-Maggard ·  Shuffle*
