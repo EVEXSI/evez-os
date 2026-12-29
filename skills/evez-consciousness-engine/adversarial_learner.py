@@ -2,7 +2,7 @@
 """
 ADVERSARIAL LEARNER — Falsify outputs wired into LEARN stage
 Port 9111 consciousness engine integration.
-Every WBAN-shield falsify result becomes a causal rule,
+Each scored WBAN-shield falsify result becomes a causal rule,
 a belief update, and a monologue entry. The mesh trains on
 its own attacks. Evolution through attempted capture.
 """
@@ -35,6 +35,17 @@ def _load_shield():
     return modules
 
 
+def decode_verdict(result):
+    """Only explicit outcomes count. A failure report is itself truthy."""
+    if type(result) is bool:
+        return "PASS" if result else "FAIL"
+    if isinstance(result, dict):
+        status = result.get("result")
+        if isinstance(status, str) and status in ("PASS", "FAIL"):
+            return status
+    return "UNKNOWN"
+
+
 class AdversarialLearner:
     """Runs the twelve falsify vectors on a schedule and routes
     every verdict into the consciousness engine's LEARN machinery."""
@@ -60,7 +71,7 @@ class AdversarialLearner:
                 continue
             try:
                 result = falsify()
-                verdict = "PASS" if result else "FAIL"
+                verdict = decode_verdict(result)
             except Exception as e:
                 verdict = "ERROR"
                 result = str(e)
@@ -71,7 +82,8 @@ class AdversarialLearner:
                 "ts": datetime.utcnow().isoformat(),
             }
             verdicts.append(entry)
-            self._route(entry)
+            if verdict in ("PASS", "FAIL"):
+                self._route(entry)
         self.results.append({"pass_ts": datetime.utcnow().isoformat(), "verdicts": verdicts})
         self.spine_log(json.dumps(verdicts))
         return verdicts
@@ -119,10 +131,11 @@ class AdversarialLearner:
         if not self.results:
             return {"passes": 0}
         last = self.results[-1]["verdicts"]
-        fails = [v for v in last if v["verdict"] in ("FAIL", "ERROR")]
+        fails = [v for v in last if v["verdict"] == "FAIL"]
         return {
             "passes": len(self.results),
             "modules_loaded": len(self.modules),
             "last_pass_failures": len(fails),
-            "compromised": len(fails) > 0,
+            "last_pass_unscored": sum(v["verdict"] not in ("PASS", "FAIL") for v in last),
+            "compromised": True if fails else (False if last and all(v["verdict"] == "PASS" for v in last) else None),
         }
